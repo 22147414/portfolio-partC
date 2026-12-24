@@ -3,22 +3,30 @@ import LoginForm from './components/LoginForm'
 import ReviewList from './components/ReviewList'
 
 function App() {
-  // TODO Task 2: declare state for user (starts as null)
+  // user is null when nobody is logged in, and holds the user's details after login
+  const [user, setUser] = useState(null)
 
   const handleLogin = (userData) => {
-    // TODO Task 2: store userData in state
+    setUser(userData)
   }
 
   const handleLogout = () => {
-    // TODO Task 2: reset user state to null
+    setUser(null)
   }
 
-  // Both components render here so you can test Task 1 (login) and Task 4 (reviews) independently.
-  // TODO Task 2: replace this with conditional rendering — show <LoginForm> when logged out,
-  // show the header + <ReviewList> when logged in.
+  // Early return: if nobody is logged in, only show the login form
+  if (user === null) {
+    return <LoginForm onLogin={handleLogin} />
+  }
+
+  // If we get here, someone is logged in, so show the main app
   return (
     <div className="app">
-      <LoginForm onLogin={handleLogin} />
+      {/* Header shows who is logged in and a button to log out */}
+      <header>
+        <span>Welcome, {user.name}</span>
+        <button onClick={handleLogout}>Logout</button>
+      </header>
       <ReviewList />
     </div>
   )
