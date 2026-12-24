@@ -3,29 +3,35 @@ import { useState } from 'react'
 const API_URL = 'http://localhost:3001'
 
 function LoginForm({ onLogin }) {
-  // State for the two input boxes and the error message
+  // useState creates a variable React remembers between renders, plus a function to change it. All three start as empty strings ''
+  // email and password store what the user types, and error stores a message to show if the login fails
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
 
   const handleSubmit = async (e) => {
     e.preventDefault()
+    // setError('') resets the error state back to an empty string
+    // This clears any old error message, so it doesn't stay on the screen when the user tries again
     setError('')
 
-    // Send the email and password to the server's login route
+    // fetch() sends a request to the server. method POST means we're sending data, and JSON.stringify turns our object into text
+    // We send the email and password to the /api/auth/login route, and await waits for the server to reply
     const response = await fetch(`${API_URL}/api/auth/login`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email, password }),
     })
 
-    // If the login was wrong, show an error and stop here
+    // response.ok is true for success (status 200) and false for errors like 401 Unauthorised (wrong login)
+    // If the email or password was wrong, we show an error message and use return to stop the rest of the code running
     if (!response.ok) {
       setError('Invalid email or password')
       return
     }
 
-    // Login worked: log the token and send the user up to App.jsx
+    // response.json() turns the server's reply into an object. onLogin is a function passed down from App.jsx as a prop
+    // Login worked! We print the token to check it arrived, then tell App.jsx who logged in so it can switch to the main page
     const data = await response.json()
     console.log('Token:', data.token)
     onLogin(data.user)
@@ -35,7 +41,8 @@ function LoginForm({ onLogin }) {
     <div className="login-container">
       <h2>Login</h2>
       <form onSubmit={handleSubmit}>
-        {/* Controlled input: the box shows the email state, and typing updates it */}
+        {/* Controlled inputs: value={email} makes the box show what's in state, and onChange updates state every time you type a letter */}
+        {/* This means React is always in charge of what's in the boxes, so we can easily read or clear them later */}
         <input
           type="email"
           placeholder="Email"
@@ -48,7 +55,8 @@ function LoginForm({ onLogin }) {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
         />
-        {/* Only show the error message if there is one */}
+        {/* Conditional rendering with &&: React only shows the <p> if error has some text in it. If error is empty, nothing shows */}
+        {/* So the red error message only appears after a failed login, and stays hidden the rest of the time */}
         {error && <p className="error">{error}</p>}
         <button type="submit">Login</button>
       </form>
