@@ -19,7 +19,9 @@ function ReviewList() {
   }, [])
 
   const handleNewReview = (review) => {
-    // TODO Task 3: add review to local state
+    // Add the new review to the TOP of the list.
+    // ...reviews (the spread operator) copies all the old reviews in after it
+    setReviews([review, ...reviews])
   }
 
   return (
