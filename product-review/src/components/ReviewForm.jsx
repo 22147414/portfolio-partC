@@ -12,11 +12,12 @@ function ReviewForm({ onSubmit }) {
   // This is what happens when the user submits the form
   const handleSubmit = async (e) => {
     e.preventDefault()
+    const token = sessionStorage.getItem('authToken')
     // fetch() with method POST sends the review to /api/reviews. JSON.stringify turns the object into text
     // Send the new review (title, text and rating) to the server
     const response = await fetch(`${API_URL}/api/reviews`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
       body: JSON.stringify({ productTitle, reviewText, rating }),
     })
 
