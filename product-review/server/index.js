@@ -85,6 +85,16 @@ app.post('/api/reviews', authenticate, async (req, res) => {
   res.json(review)
 })
 
+// Task 5 - IDOR (Insecure Direct Object Reference) vulnerability
+// In simple words: anyone logged in can see anyone else's stuff just by guessing its number
+// 1. What is the vulnerability? This route returns any review by its id but never checks that the logged-in user owns it.
+// It checks that you are logged in, but not that the review is yours
+// 2. Who could be affected, and how? Every user. A logged-in attacker can change the id in the URL and read other people's reviews, e.g. Alice reading Bob's review 3.
+// When we tested it, Alice (userId 1) could read review 3, which belongs to Bob (userId 2)
+// 3. What one check would fix it? Return 403 Forbidden if the review does not belong to the logged-in user:
+// 403 means "Forbidden": the server knows who you are, but you are not allowed to see this
+// review.userId is who wrote the review, req.user.id is who is logged in (from the JWT). !== means, "not equal"
+// if (review.userId !== req.user.id) return res.status(403).json({ error: 'Forbidden' })
 // GET /api/reviews/:id — returns a single review by ID
 app.get('/api/reviews/:id', authenticate, async (req, res) => {
   const review = await prisma.review.findUnique({
