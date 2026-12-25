@@ -12,11 +12,14 @@ function ReviewForm({ onSubmit }) {
   // This is what happens when the user submits the form
   const handleSubmit = async (e) => {
     e.preventDefault()
+    // sessionStorage.getItem reads the JWT that LoginForm saved after login
+    // We get our "pass card" so we can show it to the server
     const token = sessionStorage.getItem('authToken')
     // fetch() with method POST sends the review to /api/reviews. JSON.stringify turns the object into text
     // Send the new review (title, text and rating) to the server
     const response = await fetch(`${API_URL}/api/reviews`, {
       method: 'POST',
+      // The Authorization header sends the token as "Bearer <token>". The server's authenticate checks it      // Without this, the server says 401 and won't save the review
       headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
       body: JSON.stringify({ productTitle, reviewText, rating }),
     })
