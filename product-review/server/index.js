@@ -28,23 +28,24 @@ function authenticate(req, res, next) {
 
 // ── Auth routes ───────────────────────────────────────────────────────────────
 
-// Stub: checks against seeded credentials so the error path works
-// TODO Task 1: replace this with real bcrypt + JWT logic
-const STUB_USERS = [
-  { id: 1, name: 'Alice', email: 'alice@example.com', password: 'password123' },
-  { id: 2, name: 'Bob',   email: 'bob@example.com',   password: 'password123' },
-]
-
 app.post('/api/auth/login', async (req, res) => {
   const { email, password } = req.body
-  const user = STUB_USERS.find(u => u.email === email && u.password === password)
+
+  const user = await prisma.user.findUnique({ where: { email } })
+
   if (!user) {
     return res.status(401).json({ error: 'Invalid email or password' })
   }
-  res.json({
-    token: 'stub-token',
-    user: { id: user.id, name: user.name, email: user.email },
-  })
+
+  const valid = await bcrypt.compare(password, user.passwordHash)
+
+  if (!valid) {
+    return res.status(401).json({ error: 'Invalid email or password' })
+  }
+
+  const token = jwt.sign({ id: user.id }, JWT_SECRET)
+
+  res.json({ token, user: { id: user.id, name: user.name, email: user.email } })
 })
 
 // Stub: creates no user but returns the expected shape
