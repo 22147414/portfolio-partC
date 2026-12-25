@@ -19,7 +19,8 @@ function ReviewForm({ onSubmit }) {
     // Send the new review (title, text and rating) to the server
     const response = await fetch(`${API_URL}/api/reviews`, {
       method: 'POST',
-      // The Authorization header sends the token as "Bearer <token>". The server's authenticate checks it      // Without this, the server says 401 and won't save the review
+      // The Authorization header sends the token as "Bearer <token>". The server's authenticate checks it      
+      // Without this, the server says 401 and won't save the review
       headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
       body: JSON.stringify({ productTitle, reviewText, rating }),
     })
