@@ -31,9 +31,9 @@ function LoginForm({ onLogin }) {
     }
 
     // response.json() turns the server's reply into an object. onLogin is a function passed down from App.jsx as a prop
-    // Login worked! We print the token to check it arrived, then tell App.jsx who logged in so it can switch to the main page
+    // Login worked! We save the token in sessionStorage so ReviewForm can use it later, then tell App.jsx who logged in
     const data = await response.json()
-    console.log('Token:', data.token)
+    sessionStorage.setItem('authToken', data.token)
     onLogin(data.user)
   }
 
