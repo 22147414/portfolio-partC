@@ -14,7 +14,13 @@ export default function App() {
   return (
     <div className="app">
       <h1>React Native Reflection</h1>
-      {/* TODO Task 2: nav bar with five buttons goes here */}
+      <nav>
+        <button className={active === 1 ? 'active' : ''} onClick={() => setActive(1)}>Q1</button>
+        <button className={active === 2 ? 'active' : ''} onClick={() => setActive(2)}>Q2</button>
+        <button className={active === 3 ? 'active' : ''} onClick={() => setActive(3)}>Q3</button>
+        <button className={active === 4 ? 'active' : ''} onClick={() => setActive(4)}>Q4</button>
+        <button className={active === 5 ? 'active' : ''} onClick={() => setActive(5)}>Q5</button>
+      </nav>
       {active === 1 && <Q1 />}
       {active === 2 && <Q2 />}
       {active === 3 && <Q3 />}
