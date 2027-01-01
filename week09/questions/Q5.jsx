@@ -28,7 +28,24 @@ export default function Q5() {
 
       <div className="answer">
         <h3>Your Answer</h3>
-        <p className="todo">TODO: Replace this text with your answer.</p>
+        <p>I replaced div with View and p with Text. React Native has no CSS classes, so instead of className I made a StyleSheet.create object and used the style prop.</p>
+        <pre><code>{`import { View, Text, StyleSheet } from 'react-native'
+
+export default function ReviewCard({ title, body, rating }) {
+  return (
+    <View style={styles.card}>
+      <Text style={styles.cardTitle}>{title}</Text>
+      <Text>{body}</Text>
+      <Text style={styles.rating}>Rating: {rating}/5</Text>
+    </View>
+  )
+}
+
+const styles = StyleSheet.create({
+  card: { padding: 16, backgroundColor: 'white', borderRadius: 8 },
+  cardTitle: { fontSize: 18, fontWeight: 'bold' },
+  rating: { color: 'gray' },
+})`}</code></pre>
       </div>
     </div>
   )

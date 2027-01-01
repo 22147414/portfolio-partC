@@ -21,7 +21,10 @@ export default function Q2() {
 
       <div className="answer">
         <h3>Your Answer</h3>
-        <p className="todo">TODO: Replace this text with your answer.</p>
+        <p>sessionStorage and localStorage are part of the web browser. A React Native app runs on the phone without a browser, so these do not exist there.</p>
+        <p>Instead, React Native uses AsyncStorage (from @react-native-async-storage/async-storage). It saves simple data on the phone, but it is not encrypted.</p>
+        <p>SecureStore (from expo-secure-store) is different because it encrypts the data, using the iOS Keychain and the Android Keystore</p>
+        <p>For a JWT token I would use SecureStore, because the token is like a key to the user's account, so it should be kept encrypted and safe.</p>
       </div>
     </div>
   )

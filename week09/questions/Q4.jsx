@@ -33,7 +33,24 @@ export default function Q4() {
 
       <div className="answer">
         <h3>Your Answer</h3>
-        <p className="todo">TODO: Replace this text with your answer.</p>
+        <p>FlatList replaces .map(). data is the list of reviews, keyExtractor gives each review a unique key, and renderItem says how to show one review. The div becomes a View, and the strong, p and small tags all become Text.</p>
+        <pre><code>{`import { FlatList, View, Text } from 'react-native'
+
+export default function ReviewList({ reviews }) {
+  return (
+    <FlatList
+      data={reviews}
+      keyExtractor={(r) => r.id.toString()}
+      renderItem={({ item }) => (
+        <View>
+          <Text>{item.title}</Text>
+          <Text>{item.body}</Text>
+          <Text>Rating: {item.rating}/5</Text>
+        </View>
+      )}
+    />
+  )
+}`}</code></pre>
       </div>
     </div>
   )

@@ -20,7 +20,8 @@ export default function Q1() {
 
       <div className="answer">
         <h3>Your Answer</h3>
-        <p className="todo">TODO: Replace this text with your answer.</p>
+        <p>React Native has no form, input or button. Instead I would use View as the container, a TextInput for typing the email and password, and a Button for logging in.</p>
+        <p>There is no onSubmit on a phone, so I would put onPress on the Button. onPress means "when the button is tapped", so it would run my handleSubmit function.</p>
       </div>
     </div>
   )
